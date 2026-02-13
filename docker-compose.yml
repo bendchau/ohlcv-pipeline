@@ -1,0 +1,27 @@
+services:
+  scraper:
+    build: .
+    environment:
+      - SCRAPER_ID
+      - MODE
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+  healer:
+    build: .
+    environment:
+      - SCRAPER_ID
+      - MODE
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+  probe:
+    build: .
+    environment:
+      - SCRAPER_ID
+      - MODE
+    volumes:
+      - .:/app
+    restart: unless-stopped
